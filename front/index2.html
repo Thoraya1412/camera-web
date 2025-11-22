@@ -1,0 +1,196 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #000000;
+    }
+
+    .heart {
+      position: relative;
+      width: 100px;
+      height: 90px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: pulse 1s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 50px;
+      top: 0;
+    }
+
+    @keyframes pulse {
+      0%   { transform: rotate(-45deg) scale(1); }
+      50%  { transform: rotate(-45deg) scale(1.2); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart"></div>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Reptile Interactive Cursor</title>
+<style>
+    body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to right, #d4fc79, #96e6a1);
+  overflow: hidden;
+  cursor: none; /* نخفي الكيرسور العادي */
+}
+
+h1 {
+  text-align: center;
+  margin-top: 50px;
+  color: #2e7d32;
+  font-family: Arial, sans-serif;
+  font-size: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+    // نعمل عناصر صغيرة "دوائر" تمثل ذيل الزاحف
+const numCircles = 20; 
+const circles = [];
+const body = document.body;
+
+// نضيف الدوائر للصفحة
+for (let i = 0; i < numCircles; i++) {
+  const circle = document.createElement("div");
+  circle.style.position = "absolute";
+  circle.style.width = "15px";
+  circle.style.height = "15px";
+  circle.style.borderRadius = "50%";
+  circle.style.background = `hsl(${120 + i * 5}, 80%, 40%)`; // أخضر بدرجات مختلفة
+  circle.style.pointerEvents = "none"; // ما يمنعش الكلك
+  circle.style.zIndex = 9999;
+  body.appendChild(circle);
+  circles.push(circle);
+}
+
+// نخزن إحداثيات الماوس
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+// نتابع حركة الماوس
+document.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+// أنيميشن الذيل
+function animate() {
+  let x = mouseX;
+  let y = mouseY;
+
+  circles.forEach((circle, index) => {
+    circle.style.left = x + "px";
+    circle.style.top = y + "px";
+
+    const nextCircle = circles[index + 1] || circles[0];
+    x += (nextCircle.offsetLeft - x) * 0.3;
+    y += (nextCircle.offsetTop - y) * 0.3;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Page Not Found</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;   /* خلفية غامقة */
+      color: #000000;        /* اللون الأساسي للنص أبيض */
+      text-align: center;
+    }
+    h1 {
+      font-size: 100px;
+      color: limegreen;   /* رقم 404 باللون الأخضر */
+      margin-bottom: 20px;
+    }
+    .h2{
+        font-size: 80px;;
+        color: #000000;
+           margin-bottom: 20px;
+    }
+
+    h2, p {
+      color: #020202;  /* النصوص باللون الأبيض */
+    }
+
+    .img {
+      width: 30%;
+    }
+    .btu{
+display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #39ac31;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+  </style> 
+</head>
+<body>
+  <div class="page_404">
+    <h1>404</h1>
+    <div class="man">
+    <img id="caveman" class="img" src="imge/original-aac8f7f838812fa53cd92617fad5f892.gif" alt="Caveman">
+    <h2>Looks like you're lost</h2>
+    <p>The page you are looking for is not available!</p>
+    <button class=" btu">Back to home</button>
+    </div>
+  </div>
+</body>
+</html>
